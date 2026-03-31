@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple CRM</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+            background: #f2f2f2;
+        }
+        h1 {
+            text-align: center;
+        }
+        input, select, button {
+            padding: 8px;
+            margin: 5px;
+        }
+        table {
+            width: 100%;
+            background: white;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid black;
+            padding: 10px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Lead Management System</h1>
+
+<!-- Form -->
+<input type="text" id="name" placeholder="Name">
+<input type="text" id="phone" placeholder="Phone">
+<input type="text" id="area" placeholder="Area">
+
+<button onclick="addLead()">Add Lead</button>
+
+<!-- Table -->
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Phone</th>
+            <th>Area</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody id="leadTable"></tbody>
+</table>
+
+<script>
+    let leads = [];
+
+    function addLead() {
+        let name = document.getElementById("name").value;
+        let phone = document.getElementById("phone").value;
+        let area = document.getElementById("area").value;
+
+        if(name === "" || phone === "" || area === "") {
+            alert("Please fill all fields");
+            return;
+        }
+
+        let lead = {
+            name: name,
+            phone: phone,
+            area: area,
+            status: "New"
+        };
+
+        leads.push(lead);
+        displayLeads();
+
+        document.getElementById("name").value = "";
+        document.getElementById("phone").value = "";
+        document.getElementById("area").value = "";
+    }
+
+    function displayLeads() {
+        let table = document.getElementById("leadTable");
+        table.innerHTML = "";
+
+        leads.forEach((lead, index) => {
+            let row = `
+                <tr>
+                    <td>${lead.name}</td>
+                    <td>${lead.phone}</td>
+                    <td>${lead.area}</td>
+                    <td>
+                        <select onchange="updateStatus(${index}, this.value)">
+                            <option ${lead.status=="New"?"selected":""}>New</option>
+                            <option ${lead.status=="Contacted"?"selected":""}>Contacted</option>
+                            <option ${lead.status=="Converted"?"selected":""}>Converted</option>
+                            <option ${lead.status=="Lost"?"selected":""}>Lost</option>
+                        </select>
+                    </td>
+                </tr>
+            `;
+            table.innerHTML += row;
+        });
+    }
+
+    function updateStatus(index, newStatus) {
+        leads[index].status = newStatus;
+    }
+</script>
+
+</body>
+</html>
